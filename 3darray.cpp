@@ -9,7 +9,7 @@
 //         if(arr[mind] == traget){
 //             cout << "traget is find: " << arr[mind] << endl;
 //             return;
-//         }
+//         }//
 //         if(traget > arr[mind]){
 //             s = mind +1;
 //         }else if(traget < arr[mind]){
@@ -27,35 +27,35 @@
 //     return 0;
 // }
 // return index 
-// #include<iostream>
-// using namespace std;
-// void returnindex(int arr[],int n,int traget,int &ansindex){
-//     int s = 0;
-//     int e = n-1;
-//     int mid = s+(e-s)/2;
-//     while(s <= e){
-//         if(arr[mid] == traget){
-//             ansindex = mid;
-//             e = mid-1;
-//         }
-//         if(traget > arr[mid]){
-//             s = mid+1;
-//         }
-//         else if(traget < mid){
-//             e = mid -1;
-//         }
-//        mid = s+(e-s)/2;  
-//     }
-// }
-// int main(){
-//     int arr [] = {5,7,20,20,30,40,50};
-//     int n  = 7;
-//     int traget = 20;
-//     int ansindex = -1;
-//     returnindex(arr,n,traget,ansindex);
-//     cout << "first index traget is: " << ansindex << endl;
-//     return 0;
-// }
+ #include<iostream>
+using namespace std;
+void returnindex(int arr[],int n,int traget,int &ansindex){
+    int s = 0;
+    int e = n-1;
+    int mid = s+(e-s)/2;
+    while(s <= e){
+        if(arr[mid] == traget){
+            ansindex = mid;
+            e = mid-1;
+        }
+        if(traget > arr[mid]){
+            s = mid+1;
+        }
+        else if(traget < mid){
+            e = mid -1;
+        }
+       mid = s+(e-s)/2;  
+    }
+}
+int main(){
+    int arr [] = {5,7,20,20,30,40,50};
+    int n  = 7;
+    int traget = 20;
+    int ansindex = -1;
+    returnindex(arr,n,traget,ansindex);
+    cout << "first index traget is: " << ansindex << endl;
+    return 0;
+}
 // last index find of traget;
 // #include<iostream>
 // using namespace std;
@@ -385,44 +385,44 @@
 //     return 0; 
 // }
 // koko eating bananas
-#include <bits/stdc++.h>
-using namespace std;
+// #include <bits/stdc++.h>
+// using namespace std;
 
-class Solution {
-public:
-    bool kokoeatbananas(vector<int>& piles, int h, int k) {
-        long long totalHours = 0;
-        for (int i = 0; i < piles.size(); i++) {
-            totalHours += (piles[i] + k - 1) / k; // ceil without float
-        }
-        return totalHours <= h;
-    }
+// class Solution {
+// public:
+//     bool kokoeatbananas(vector<int>& piles, int h, int k) {
+//         long long totalHours = 0;
+//         for (int i = 0; i < piles.size(); i++) {
+//             totalHours += (piles[i] + k - 1) / k; // ceil without float
+//         }
+//         return totalHours <= h;
+//     }
 
-    int minEatingSpeed(vector<int>& piles, int h) {
-        int start = 1;
-        int end = *max_element(piles.begin(), piles.end());
-        int ans = end;
+//     int minEatingSpeed(vector<int>& piles, int h) {
+//         int start = 1;
+//         int end = *max_element(piles.begin(), piles.end());
+//         int ans = end;
 
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
-            if (kokoeatbananas(piles, h, mid)) {
-                ans = mid;
-                end = mid - 1;
-            } else {
-                start = mid + 1;
-            }
-        }
-        return ans;
-    }
-};
+//         while (start <= end) {
+//             int mid = start + (end - start) / 2;
+//             if (kokoeatbananas(piles, h, mid)) {
+//                 ans = mid;
+//                 end = mid - 1;
+//             } else {
+//                 start = mid + 1;
+//             }
+//         }
+//         return ans;
+//     }
+// };
 
-int main() {
-    Solution s;
+// int main() {
+//     Solution s;
 
-    // Test Case 1
-    vector<int> piles1 = {3, 6, 7, 11};
-    int h1 = 8;
-    cout << "Test Case 1 Output: "
-         << s.minEatingSpeed(piles1, h1) << endl;  // Expected: 4
-    return 0;
-}
+//     // Test Case 1
+//     vector<int> piles1 = {3, 6, 7, 11};
+//     int h1 = 8;
+//     cout << "Test Case 1 Output: "
+//          << s.minEatingSpeed(piles1, h1) << endl;  // Expected: 4
+//     return 0;
+// }

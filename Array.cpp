@@ -376,16 +376,16 @@
 //     printdigal(arr,n,m);
 //     return 0;
 // }
-//  17 Q trasfior of matrixl
-// #include<iostream>
-// using namespace std;
-// void trsfore(int arr[][3],int n,int m){
-//     int ans [100][100] = {0};
-//     for(int i = 0;i<n;i++){
-//         for(int j = 0;j<m;j++){
-//             ans[j][i] = arr[i][j];
-//         }
-//     }
+// //  17 Q trasfior of matrixl
+// // #include<iostream>
+// // using namespace std;
+// // void trsfore(int arr[][3],int n,int m){
+// //     int ans [100][100] = {0};
+// //     for(int i = 0;i<n;i++){
+// //         for(int j = 0;j<m;j++){
+// //             ans[j][i] = arr[i][j];
+// //         }
+// //     }
 //     for(int i = 0;i<m;i++){
 //         for(int j = 0;j<n;j++){
 //             cout << ans[i][j] << " ";
@@ -406,6 +406,7 @@
 //     trsfore(arr,n,m);
 //     return 0;
 // }
+// ye tak yada hai thik hai --->>>
 //  Q 18 swap of 2d 
 // #include<iostream>
 // using namespace std;
@@ -416,7 +417,7 @@
 //         }
 //     }
 //     for(int i = 0;i<n;i++){
-//         for(int j = 0;j<m;j++){
+//         for(int j = i+1;j<m;j++){
 //             cout << arr[i][j]  << " ";
 //         }
 //         cout << endl;
@@ -617,3 +618,30 @@
 //     cout << "Missing element is: " << findMissing(arr, n);
 //     return 0;
 // }
+// // 
+// 1480. Running Sum of 1d Array
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<int> runningSum(vector<int>& nums) {
+    int sum = 0;
+    for(int i = 0; i < nums.size(); i++) {
+        sum += nums[i];
+        nums[i] = sum;
+    }
+    return nums;
+}
+
+int main() {
+    vector<int> nums = {1, 2, 3, 4};
+
+    vector<int> result = runningSum(nums);
+
+    cout << "Running Sum: ";
+    for(int i = 0; i < result.size(); i++) {
+        cout << result[i] << " ";
+    }
+
+    return 0;
+}
